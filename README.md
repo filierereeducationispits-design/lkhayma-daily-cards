@@ -106,6 +106,15 @@ Real output of [`examples/cards.json`](https://github.com/filierereeducationispi
 | `cta` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/cta-night.png" width="200" alt="cta card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/cta-dawn.png" width="200" alt="cta card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/cta-sand.png" width="200" alt="cta card, sand theme"> |
 | `image` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/image-night.png" width="200" alt="image card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/image-dawn.png" width="200" alt="image card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/image-sand.png" width="200" alt="image card, sand theme"> |
 
+## FAQ
+
+- **Is it on PyPI?** Not yet: install it from GitHub, as shown above.
+- **Why do my cards look different from the gallery?** The two fonts are probably missing: see [Fonts](#fonts).
+- **Can I mix Arabic with Latin words, numbers and links?** Yes, just type them.
+- **Can I use it commercially?** Yes, under the MIT licence.
+
+More answers, including error messages, are in the [full FAQ](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/docs/FAQ.md). Ask anything else in [Discussions](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/discussions), and report bugs in [Issues](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/issues/new/choose).
+
 ## Real-world use
 
 According to its maintainer, this tool was extracted from the workflow of **لخيمة Tube (Lkhayma Tube)**. What can be checked:
@@ -211,6 +220,15 @@ lkhayma-cards cards.json --out out
 ضع الكلمة بين `**` لإبرازها، واستعمل `\n` لبدء سطر جديد.
 
 الخطوط: صُنع المعرض بخطي **Lalezar** و**El Messiri** المفتوحين، وهما غير مرفقين. نزّلهما بالأمر `python3 scripts/fetch_fonts.py`، وإلا استعملت الأداة خط النظام ونبّهتك إلى ذلك.
+
+### أسئلة شائعة
+
+- **هل الأداة على PyPI؟** ليس بعد: ثبّتها من GitHub كما سبق.
+- **لماذا تختلف بطاقاتي عن المعرض؟** الأرجح أن الخطين ناقصان.
+- **هل يمكن مزج العربية بكلمات لاتينية وأرقام وروابط؟** نعم، اكتبها كما هي.
+- **هل يمكن استعمالها تجاريًا؟** نعم، وفق رخصة MIT.
+
+تجد بقية الأجوبة ورسائل الخطأ في [صفحة الأسئلة الشائعة](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/docs/FAQ.md). ولأي سؤال آخر استعمل [النقاشات](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/discussions)، وأبلغ عن الأخطاء في [Issues](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/issues/new/choose).
 
 ### الاستعمال الفعلي
 

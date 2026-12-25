@@ -37,6 +37,8 @@ python3 -m pip install build twine && python3 -m build && python3 -m twine check
 - The README is bilingual: change the English and the Arabic parts together.
 - Links and images in the README are absolute, because PyPI shows it too.
 - Add user-visible changes to `CHANGELOG.md`.
+- `docs/FAQ.md` quotes messages, limits and defaults from the code: change both together, in both
+  languages.
 - One subject per commit, with a `fix:`, `feat:`, `docs:`, `ci:`, `build:` or `refactor:` prefix.
 
 ## RTL and bidi: what goes wrong

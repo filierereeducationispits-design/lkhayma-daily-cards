@@ -3,6 +3,9 @@
 Bug reports, fixes, themes and translations are welcome, in English, Arabic or French.
 المساهمات مرحّب بها بالعربية أو الإنجليزية أو الفرنسية.
 
+Have a question first? Read the [FAQ](docs/FAQ.md), then ask in [Discussions](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/discussions).
+Use [Issues](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/issues/new/choose) for bugs. لديك سؤال؟ راجع [الأسئلة الشائعة](docs/FAQ.md#بالعربية) ثم اسأل في النقاشات.
+
 ## Set up
 
 ```bash
@@ -31,7 +34,9 @@ The tests that render PNG files are skipped when no Chrome, Chromium or Edge is 
 - Add a test for each bug fix. For a bidi bug, put the exact text in `tests/test_text.py`.
 - If a card looks different, run `python3 scripts/build_gallery.py` and commit the images.
 - Only use text and pictures you have the right to share.
-- Add a line to `CHANGELOG.md`.
+- Add a line to `CHANGELOG.md`, and update `docs/FAQ.md` if an answer there changes.
+- Work done with an AI assistant is welcome if you say so: see [CLAUDE.md](CLAUDE.md) and the
+  [usage log](docs/CLAUDE_USAGE.md).
 
 ## Releasing (maintainer)
 
