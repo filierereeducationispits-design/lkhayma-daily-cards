@@ -52,6 +52,8 @@ python3 -m pip install build twine && python3 -m build && python3 -m twine check
   is synthetic.
 - Use logical CSS (`text-align:start`, `border-inline-start`), not left and right. The proverb
   quotation marks are the exception.
+- In Arabic Markdown, GitHub shows `` `--chrome` `` as `chrome--`. Write
+  `<code dir="ltr">--chrome</code>` when code starts or ends with a sign, or holds Arabic.
 - A passing test does not show that Arabic looks right. Render the card and look at the PNG,
   with Latin words, numbers, diacritics and long words.
 
