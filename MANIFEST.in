@@ -1,0 +1,3 @@
+include CHANGELOG.md make.py
+recursive-include examples *.json *.svg
+recursive-include tests *.py

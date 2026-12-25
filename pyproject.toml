@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lkhayma-daily-cards"
+dynamic = ["version"]
+description = "Turn Arabic (RTL) content in JSON into 1080x1350 social-media cards with headless Chrome. No Python dependencies."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "filierereeducationispits-design" }]
+keywords = ["arabic", "rtl", "bidi", "social-media", "cards", "png", "headless-chrome"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "Intended Audience :: End Users/Desktop",
+  "Natural Language :: Arabic",
+  "Natural Language :: English",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Text Processing :: Markup :: HTML",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/filierereeducationispits-design/lkhayma-daily-cards"
+Repository = "https://github.com/filierereeducationispits-design/lkhayma-daily-cards"
+Issues = "https://github.com/filierereeducationispits-design/lkhayma-daily-cards/issues"
+Changelog = "https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/CHANGELOG.md"
+
+[project.scripts]
+lkhayma-cards = "lkhayma_daily_cards.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "lkhayma_daily_cards.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
