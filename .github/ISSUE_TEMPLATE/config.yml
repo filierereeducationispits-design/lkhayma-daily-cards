@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question · سؤال
+    url: https://github.com/filierereeducationispits-design/lkhayma-daily-cards/discussions
+    about: Ask in Discussions, or show your cards. اطرح سؤالك أو اعرض بطاقاتك في النقاشات.
+  - name: FAQ · أسئلة شائعة
+    url: https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/docs/FAQ.md
+    about: Installation, fonts, mixed Arabic and Latin text, error messages.
