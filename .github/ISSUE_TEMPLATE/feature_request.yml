@@ -1,0 +1,16 @@
+name: Idea · اقتراح
+description: A new theme, card type or option
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to make that you cannot make today?
+      description: ماذا تريد أن تصنع ولا تستطيع اليوم؟
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: A sketch, a sample JSON or a link helps.

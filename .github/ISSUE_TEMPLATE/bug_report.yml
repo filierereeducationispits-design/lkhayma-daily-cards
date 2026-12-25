@@ -1,0 +1,26 @@
+name: Bug report · خطأ
+description: A card looks wrong, or the tool fails
+labels: [bug]
+body:
+  - type: textarea
+    id: json
+    attributes:
+      label: Card JSON
+      description: The smallest card that shows the problem. أصغر بطاقة تُظهر المشكلة.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Paste the error message, or attach the PNG.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: System, Python and browser versions
+      placeholder: Windows 11, Python 3.14, Chrome 150
+    validations:
+      required: true
