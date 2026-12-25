@@ -3,6 +3,42 @@
 A factual log, newest first. Each entry says what was asked, what was produced, what was
 checked and what was not.
 
+## 2026-12-25: FAQ and GitHub Discussions
+
+- **Model:** Claude Opus 5.6, in the Claude app. Same session as the entry below.
+- **Asked by the maintainer:** a bilingual FAQ checked against the code, GitHub Discussions with
+  a few honest opening posts, and this entry.
+
+### Produced
+
+- [`FAQ.md`](FAQ.md) in English and Arabic, a short FAQ in the README, links from
+  `CONTRIBUTING.md`, and links to Discussions and the FAQ on the "new issue" page.
+- Discussions turned on in the repository settings, with GitHub's default categories
+  (Announcements, General, Ideas, Polls, Q&A, Show and tell).
+- Four opening posts: [Welcome](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/discussions/1) (pinned), [FAQ](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/discussions/2),
+  [Show your cards](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/discussions/3), [Ideas and roadmap](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/discussions/4).
+
+Claude did the last two steps in the maintainer's own browser, signed in to the maintainer's
+account, because its cloud workspace is not allowed to change repository settings. The posts
+therefore carry the maintainer's name, and each one says that Claude helped to write it. No
+other account was used, and no user or reply was made up.
+
+### Checked
+
+- The error messages, limits, default values, card types and themes quoted in the FAQ were
+  compared with the code, and the main errors were triggered for real.
+- Internal links and heading anchors of every Markdown file were checked with a script.
+- The FAQ and the four posts were read on GitHub. This showed options such as `--chrome` displayed
+  backwards in the Arabic text, which was corrected.
+- The Python code did not change, so no new test was written.
+
+### Limits
+
+- The advice about Ubuntu's Snap version of Chromium was not tested.
+- The Arabic has not been reviewed by a person as part of this log.
+- In the second CI run ([`6fd5c0b`](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/actions/runs/51719575060)), the macOS / Python 3.10 job was
+  cancelled twice because GitHub had no machine for it. The nine other jobs passed.
+
 ## 2026-12-25: version 0.2.0
 
 - **Model:** Claude Opus 5.6, in the Claude app, working in a cloud workspace.
