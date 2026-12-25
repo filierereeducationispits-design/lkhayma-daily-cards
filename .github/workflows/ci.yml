@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the tests
+        env:
+          REQUIRE_CHROME: "1" # the runners ship with Chrome: do not skip the smoke tests
+        run: python -m unittest -v
+
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Install the wheel and render the examples
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install --no-index dist/*.whl
+          python scripts/fetch_fonts.py /tmp/fonts
+          cd /tmp
+          venv/bin/lkhayma-cards "$GITHUB_WORKSPACE/examples/cards.json" --out cards --fonts fonts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: example-cards
+          path: /tmp/cards
