@@ -1,0 +1,24 @@
+{
+  "cards": [
+    {
+      "name": "01-hook",
+      "type": "hook",
+      "theme": "night",
+      "kicker": "بطاقة اليوم",
+      "headline": "أهلًا بكم في **الخيمة**",
+      "body": "محتوى عربي يومي: أمثال، كلمات، وأسئلة.",
+      "footer": "تابعنا للمزيد",
+      "brand": "الخيمة · LKHAYMA"
+    },
+    {
+      "name": "02-word",
+      "type": "word",
+      "theme": "dawn",
+      "kicker": "كلمة اليوم",
+      "headline": "الخيمة",
+      "body": "بيت من قماش أو شعر يُنصب في البادية.",
+      "footer": "",
+      "brand": "الخيمة · LKHAYMA"
+    }
+  ]
+}
