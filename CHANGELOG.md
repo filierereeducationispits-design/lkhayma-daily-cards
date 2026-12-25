@@ -26,6 +26,7 @@ Versions follow [Semantic Versioning](https://semver.org/).
 - `--fonts`, `--mark`, `--no-sandbox` and `--version`.
 - Installable package with the `lkhayma-cards` command; `make.py` still works from a clone.
 - Unit tests, CI on Linux, macOS and Windows, and a gallery of real output.
+- `CLAUDE.md` and a log of how Claude is used in the project.
 
 ### Changed
 

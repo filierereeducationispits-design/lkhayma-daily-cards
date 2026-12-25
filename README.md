@@ -119,6 +119,18 @@ What cannot be checked from public sources: whether those two posts were made wi
 
 No audience or download figures are given, because none have been verified.
 
+## Built with Claude
+
+Version 0.2.0 was made with Claude (Opus 5.6, by Anthropic), at the maintainer's request and within the limits the maintainer set. Claude's part:
+
+- the fix for bold text and for mixed Arabic and Latin order;
+- input checks, safe file names, and browser detection on Windows, macOS and Linux;
+- the eight card layouts and the text that shrinks to fit;
+- the tests, the CI, the Python package and the gallery;
+- this documentation.
+
+The [usage log](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/docs/CLAUDE_USAGE.md) says what was checked and what was not. [CLAUDE.md](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/CLAUDE.md) holds the rules for AI assistants working here. [Original session](https://claude.ai/chat/9843cb7d-2026-3ab3-9e95-da7495847de3) (opens only if the conversation is shared).
+
 ## Status and roadmap
 
 A young project with one maintainer, first published in December 2026. Next steps:
@@ -205,6 +217,17 @@ lkhayma-cards cards.json --out out
 يفيد المشرف على المشروع بأن الأداة استُخرجت من سير عمل قناة [لخيمة Tube](https://www.youtube.com/@lkhaymatube). والقناة عمومية، وتنشر بطاقات عربية بالمقاس نفسه، مثل [سؤال اليوم](https://www.instagram.com/p/DhTR22fFrd0/) في 23 دجنبر 2026. لا يمكن التحقق من المصادر العمومية إن كان هذا المنشور قد صُنع بهذه الشيفرة، فهو أقدم من المستودع. ولا نذكر أي أرقام عن الجمهور أو التنزيلات لأنها غير موثّقة.
 
 > **يكمله المشرف على المشروع:** روابط منشورات صُنعت بهذا الإصدار.
+
+### صُنع بمساعدة Claude
+
+أُنجز الإصدار 0.2.0 بمساعدة Claude (نموذج Opus 5.6 من Anthropic)، بطلب من المشرف على المشروع وضمن الشروط التي وضعها. وشمل عمل Claude:
+
+- إصلاح النص البارز وترتيب العربية مع الكلمات اللاتينية.
+- فحص المدخلات، وأسماء ملفات آمنة، والعثور على المتصفح في Windows وmacOS وLinux.
+- تصاميم البطاقات الثمانية، وتصغير النص ليناسب البطاقة.
+- الاختبارات، والتكامل المستمر، وحزمة بايثون، والمعرض، وهذا التوثيق.
+
+يبيّن [سجل الاستعمال](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/docs/CLAUDE_USAGE.md) ما جرى التحقق منه وما لم يُتحقق منه، ويضم [CLAUDE.md](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/CLAUDE.md) قواعد عمل المساعدات الذكية في هذا المستودع. [الجلسة الأصلية](https://claude.ai/chat/9843cb7d-2026-3ab3-9e95-da7495847de3) (لا تُفتح إلا إذا كانت المحادثة مشارَكة).
 
 ### المساهمة
 
