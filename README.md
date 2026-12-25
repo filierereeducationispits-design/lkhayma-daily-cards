@@ -1,54 +1,213 @@
 # lkhayma-daily-cards
 
+[![CI](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/actions/workflows/ci.yml/badge.svg)](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/LICENSE)
+
 **English** · [العربية](#بالعربية)
 
-A small open-source Python tool that turns Arabic (RTL) content described in JSON into ready-to-post 1080×1350 PNG cards, rendered with headless Chrome/Chromium. It was extracted from the daily editorial workflow of **LKHAYMA**, an Arabic content channel, and published here so other Arabic creators, teachers and community pages can reuse and improve it.
+A small open-source Python tool that turns Arabic (RTL) content described in JSON into ready-to-post 1080×1350 PNG cards, rendered with headless Chrome, Chromium or Edge. It comes from the editorial workflow of **LKHAYMA** (لخيمة Tube), an Arabic content channel, and is published here so that other Arabic creators, teachers and community pages can reuse and improve it.
+
+<p>
+<img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/hook-night.png" width="240" alt="hook card">
+<img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/quiz-sand.png" width="240" alt="quiz card">
+<img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/word-dawn.png" width="240" alt="word card">
+</p>
 
 ## What it does
 
-- Renders Arabic text right-to-left with correct bidi handling for mixed Arabic/Latin text and numbers.
-- Card types: `hook` (cover), `proverb`, `fact`, `verse`, `quiz`, `word` (vocabulary), `cta`, `image` (full-bleed).
-- Three visual themes (`night`, `dawn`, `sand`), automatic headline/body font sizing, brand mark and handle footer.
-- No Python dependencies: standard library only, plus a Chrome/Chromium binary.
+- Lays out Arabic right-to-left and keeps mixed Latin text and numbers in order: `10%`, `C++`, `@handle`, `Python (3.12)`.
+- Eight card types, each with its own layout, in three themes: see the [gallery](#gallery).
+- Shrinks long text to fit the card, and warns when it still does not fit.
+- Checks the JSON first and reports every mistake with its card number.
+- Has no Python dependencies: standard library only, plus a Chrome, Chromium or Edge browser.
+
+## Install
+
+Python 3.10 or newer. The package is **not on PyPI yet**, so install it from GitHub:
+
+```bash
+pipx install git+https://github.com/filierereeducationispits-design/lkhayma-daily-cards
+# or
+pip install git+https://github.com/filierereeducationispits-design/lkhayma-daily-cards
+```
+
+Once version 0.2.0 is on PyPI, this will be enough:
+
+```bash
+pipx install lkhayma-daily-cards    # or: pip install lkhayma-daily-cards
+```
+
+You can also run it from a clone, without installing anything: `python3 make.py` takes the same options as `lkhayma-cards`.
 
 ## Usage
 
 ```bash
-python3 make.py examples/cards.json --out out
+lkhayma-cards cards.json --out out
 ```
 
-Each item in the JSON file becomes one PNG in the output folder. See `examples/cards.json` for the schema (`type`, `theme`, `kicker`, `headline`, `body`, `footer`, `brand`).
+```json
+{
+  "cards": [
+    {
+      "name": "01-hook",
+      "type": "hook",
+      "theme": "night",
+      "kicker": "بطاقة اليوم",
+      "headline": "أهلًا بكم في **الخيمة**",
+      "body": "محتوى عربي يومي: أمثال، كلمات، وأسئلة."
+    }
+  ]
+}
+```
 
-Fonts: the templates reference the open fonts **Lalezar** and **El Messiri**. Place `Lalezar.ttf` and `ElMessiri.ttf` in a `fonts/` folder next to `make.py`, or the renderer falls back to system serif fonts. A `mark.png` logo next to `make.py` is optional.
+Each card becomes one PNG. [`examples/cards.json`](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/examples/cards.json) has one card of each type.
 
-## Status
+| Field | Meaning |
+| --- | --- |
+| `headline` | Main text. Required, except for `image` cards. |
+| `type` | `hook` (cover), `proverb`, `fact` (default), `verse`, `quiz`, `word` (vocabulary), `cta` (call to action), `image` (full-bleed picture) |
+| `theme` | `night` (default), `dawn`, `sand` |
+| `kicker`, `body`, `footer` | Optional texts. In a `quiz`, a `body` of 2 to 6 lines becomes a list of answers. |
+| `brand` | Bottom line, `الخيمة · LKHAYMA` by default. Set your own, or `""` for none. |
+| `image` | Picture of an `image` card: a local file, relative to the JSON file |
+| `name` | Name of the PNG, without extension. Default: `card-01`, `card-02`… |
 
-This is a young, single-maintainer project (first public release: December 2026). It is used in production for LKHAYMA's daily cards. Issues and pull requests are welcome — especially RTL/bidi edge cases, new themes, and tests.
+In any text, `**bold**` highlights words and `\n` starts a new line.
 
-## Roadmap
+| Option | Meaning |
+| --- | --- |
+| `--out DIR` | Output folder (default: `out`) |
+| `--chrome PATH` | Browser to use. The `CHROME_BIN` variable works too; otherwise it is found automatically. |
+| `--fonts DIR` | Folder with `Lalezar.ttf` and `ElMessiri.ttf` (default: `fonts/` in the current folder) |
+| `--mark FILE` | Logo shown next to the brand (default: `mark.png` in the current folder, if present) |
+| `--no-sandbox` | Turns off Chrome's sandbox, which some containers need |
 
-- Tests for bidi/escaping edge cases and a CI workflow.
-- More themes and card types (carousels, quotes with attribution).
-- A small gallery of example outputs and Arabic documentation.
+### Fonts
+
+The gallery uses two open fonts, [Lalezar](https://fonts.google.com/specimen/Lalezar) and [El Messiri](https://fonts.google.com/specimen/El+Messiri) (SIL Open Font License). They are not included. In a clone, `python3 scripts/fetch_fonts.py` downloads them into `fonts/`. Without them the tool uses the system's serif font, and says so.
+
+### If it does not work
+
+- *Chrome was not found*: give its path with `--chrome` or `CHROME_BIN`.
+- *Image missing* with Ubuntu's Snap version of Chromium: Snap apps cannot read `/tmp`. Set `TMPDIR` to a folder in your home, or use Google Chrome.
+
+## Gallery
+
+Real output of [`examples/cards.json`](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/examples/cards.json), made by [`scripts/build_gallery.py`](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/scripts/build_gallery.py).
+
+| | `night` | `dawn` | `sand` |
+| --- | --- | --- | --- |
+| `hook` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/hook-night.png" width="200" alt="hook card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/hook-dawn.png" width="200" alt="hook card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/hook-sand.png" width="200" alt="hook card, sand theme"> |
+| `proverb` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/proverb-night.png" width="200" alt="proverb card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/proverb-dawn.png" width="200" alt="proverb card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/proverb-sand.png" width="200" alt="proverb card, sand theme"> |
+| `fact` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/fact-night.png" width="200" alt="fact card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/fact-dawn.png" width="200" alt="fact card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/fact-sand.png" width="200" alt="fact card, sand theme"> |
+| `verse` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/verse-night.png" width="200" alt="verse card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/verse-dawn.png" width="200" alt="verse card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/verse-sand.png" width="200" alt="verse card, sand theme"> |
+| `quiz` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/quiz-night.png" width="200" alt="quiz card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/quiz-dawn.png" width="200" alt="quiz card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/quiz-sand.png" width="200" alt="quiz card, sand theme"> |
+| `word` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/word-night.png" width="200" alt="word card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/word-dawn.png" width="200" alt="word card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/word-sand.png" width="200" alt="word card, sand theme"> |
+| `cta` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/cta-night.png" width="200" alt="cta card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/cta-dawn.png" width="200" alt="cta card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/cta-sand.png" width="200" alt="cta card, sand theme"> |
+| `image` | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/image-night.png" width="200" alt="image card, night theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/image-dawn.png" width="200" alt="image card, dawn theme"> | <img src="https://raw.githubusercontent.com/filierereeducationispits-design/lkhayma-daily-cards/main/docs/gallery/image-sand.png" width="200" alt="image card, sand theme"> |
+
+## Real-world use
+
+According to its maintainer, this tool was extracted from the workflow of **لخيمة Tube (Lkhayma Tube)**. What can be checked:
+
+- The channel is public: [YouTube](https://www.youtube.com/@lkhaymatube), [Instagram](https://www.instagram.com/lkhaymatube), [TikTok](https://www.tiktok.com/@lkhayma_tube).
+- The channel posts Arabic image cards in the same 1080×1350 format, for example on 23 December 2026: [a question of the day](https://www.instagram.com/p/DhTR22fFrd0/) and [a true-or-false card](https://www.facebook.com/122095444845591361/posts/122102249439591361).
+
+What cannot be checked from public sources: whether those two posts were made with this code. They are older than this repository.
+
+> **To be completed by the maintainer:** links to posts rendered with this version, and any other page or class that uses the tool.
+
+No audience or download figures are given, because none have been verified.
+
+## Status and roadmap
+
+A young project with one maintainer, first published in December 2026. Next steps:
+
+- [ ] First release on PyPI
+- [ ] Custom themes from the JSON file
+- [ ] Other formats: 1080×1080 and 1080×1920
+- [ ] Carousels: several numbered cards from one entry
+
+Issues and pull requests are welcome, especially about RTL and bidi edge cases: see [CONTRIBUTING.md](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/CONTRIBUTING.md), the [code of conduct](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/CODE_OF_CONDUCT.md), the [security policy](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/SECURITY.md) and the [changelog](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/CHANGELOG.md).
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT: see [LICENSE](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/LICENSE).
 
 ---
 
+<div dir="rtl">
+
 ## بالعربية
 
-أداة بايثون صغيرة مفتوحة المصدر تحوّل محتوى عربيًا (من اليمين إلى اليسار) موصوفًا بصيغة JSON إلى بطاقات صور PNG بمقاس 1080×1350 جاهزة للنشر، باستخدام متصفح Chrome دون واجهة. استُخرجت من سير العمل التحريري اليومي لقناة **الخيمة**، ونُشرت هنا ليعيد استخدامها صنّاع المحتوى والمعلمون والصفحات المجتمعية العربية ويطوّروها.
+أداة بايثون صغيرة مفتوحة المصدر، تحوّل محتوى عربيًا مكتوبًا بصيغة JSON إلى بطاقات صور PNG بمقاس 1080×1350 جاهزة للنشر، باستخدام متصفح Chrome أو Chromium أو Edge دون واجهة. استُخرجت من سير العمل التحريري لقناة **لخيمة Tube**، ونُشرت هنا ليستفيد منها صنّاع المحتوى والمعلمون والصفحات المجتمعية العربية ويطوّروها.
+
+### ماذا تفعل؟
+
+- تكتب العربية من اليمين إلى اليسار، وتحافظ على ترتيب الكلمات اللاتينية والأرقام داخل الجملة.
+- ثمانية أنواع من البطاقات، لكل نوع تصميمه، وثلاثة مظاهر: [شاهد المعرض](#gallery).
+- تصغّر النص الطويل ليناسب البطاقة، وتنبّهك إن لم يتّسع له المكان.
+- تفحص ملف JSON أولًا، وتعرض كل الأخطاء مع رقم البطاقة.
+- لا تحتاج إلى أي مكتبة بايثون إضافية.
+
+### التثبيت
+
+تحتاج إلى بايثون 3.10 أو أحدث. الحزمة **غير منشورة على PyPI بعد**، فثبّتها من GitHub:
+
+</div>
+
+```bash
+pipx install git+https://github.com/filierereeducationispits-design/lkhayma-daily-cards
+```
+
+<div dir="rtl">
+
+وبعد نشر الإصدار 0.2.0 على PyPI يكفي الأمر:
+
+</div>
+
+```bash
+pipx install lkhayma-daily-cards
+```
+
+<div dir="rtl">
 
 ### الاستعمال
 
+</div>
+
 ```bash
-python3 make.py examples/cards.json --out out
+lkhayma-cards cards.json --out out
 ```
 
-كل عنصر في ملف JSON يتحول إلى صورة PNG في مجلد الإخراج. أنواع البطاقات: غلاف، مثل، معلومة، بيت شعر، سؤال، كلمة، دعوة، صورة كاملة. ثلاثة مظاهر بصرية، وضبط تلقائي لأحجام الخطوط، ودعم صحيح لاتجاه النص المختلط عربي/لاتيني.
+<div dir="rtl">
 
-الخطوط: تعتمد القوالب على خطي **Lalezar** و**El Messiri** المفتوحين؛ ضعهما في مجلد `fonts/` بجانب `make.py` أو سيستخدم النظام خطوطًا بديلة.
+ويمكنك تشغيلها من نسخة المستودع دون تثبيت: `python3 make.py examples/cards.json --out out`.
 
-مشروع ناشئ بمطوّر واحد، يُستخدم فعليًا في إنتاج بطاقات الخيمة اليومية. المساهمات مرحب بها. الرخصة: MIT.
+كل بطاقة في الملف تصير صورة PNG. الحقول:
+
+| الحقل | معناه |
+| --- | --- |
+| `headline` | النص الرئيسي، وهو إلزامي إلا في بطاقة `image` |
+| `type` | غلاف `hook`، مثل `proverb`، معلومة `fact`، بيت شعر `verse`، سؤال `quiz`، كلمة `word`، دعوة `cta`، صورة كاملة `image` |
+| `theme` | ليل `night`، فجر `dawn`، رمل `sand` |
+| `kicker` و`body` و`footer` | نصوص اختيارية. في بطاقة السؤال، يتحول `body` المكوّن من سطرين إلى ستة أسطر إلى قائمة أجوبة |
+| `brand` | السطر الأخير. ضع اسم صفحتك، أو `""` لحذفه |
+| `image` | صورة محلية، ومسارها منسوب إلى ملف JSON |
+| `name` | اسم ملف الصورة دون امتداد |
+
+ضع الكلمة بين `**` لإبرازها، واستعمل `\n` لبدء سطر جديد.
+
+الخطوط: صُنع المعرض بخطي **Lalezar** و**El Messiri** المفتوحين، وهما غير مرفقين. نزّلهما بالأمر `python3 scripts/fetch_fonts.py`، وإلا استعملت الأداة خط النظام ونبّهتك إلى ذلك.
+
+### الاستعمال الفعلي
+
+يفيد المشرف على المشروع بأن الأداة استُخرجت من سير عمل قناة [لخيمة Tube](https://www.youtube.com/@lkhaymatube). والقناة عمومية، وتنشر بطاقات عربية بالمقاس نفسه، مثل [سؤال اليوم](https://www.instagram.com/p/DhTR22fFrd0/) في 23 دجنبر 2026. لا يمكن التحقق من المصادر العمومية إن كان هذا المنشور قد صُنع بهذه الشيفرة، فهو أقدم من المستودع. ولا نذكر أي أرقام عن الجمهور أو التنزيلات لأنها غير موثّقة.
+
+> **يكمله المشرف على المشروع:** روابط منشورات صُنعت بهذا الإصدار.
+
+### المساهمة
+
+مشروع ناشئ بمشرف واحد، والمساهمات مرحّب بها: راجع [دليل المساهمة](https://github.com/filierereeducationispits-design/lkhayma-daily-cards/blob/main/CONTRIBUTING.md). الرخصة: MIT.
+
+</div>
